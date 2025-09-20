@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Bubu</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0d0d0d;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Cake emoji */
+    .cake {
+      font-size: 5rem;
+      animation: bounce 1.5s infinite alternate;
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-20px); }
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      background: linear-gradient(45deg, #ff0080, #ffcc00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-top: 15px;
+      animation: glow 2s infinite alternate;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin: 5px 0;
+      color: #ff66b2;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin-top: 5px;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff66b2; }
+      to { text-shadow: 0 0 20px #ffcc00; }
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(45deg, #ff00cc, #3333ff);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(255, 0, 204, 0.7);
+      transition: transform 0.2s ease-in-out;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    /* Balloons */
+    .balloon {
+      position: absolute;
+      bottom: -100px;
+      width: 60px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--color);
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+      to {
+        transform: translateY(-110vh);
+      }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: hsl(var(--hue), 100%, 50%);
+      top: -10px;
+      animation: fall 4s linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cake">🎂</div>
+  <h1>Happy Birthday!</h1>
+  <h2>Miss Priyanshi ji (Bubu) 👻💕</h2>
+  <p>🎉 It’s your special day! 🎉</p>
+  <button onclick="nextPage()">Continue the Magic ➝</button>
+
+  <script>
+    // Balloons
+    const colors = ["#ff4d4d","#4da6ff","#33cc33","#ffcc00","#ff66b2","#9933ff"];
+    for (let i = 0; i < 12; i++) {
+      let balloon = document.createElement("div");
+      balloon.className = "balloon";
+      balloon.style.left = Math.random() * 100 + "vw";
+      balloon.style.animationDuration = 4 + Math.random() * 4 + "s";
+      balloon.style.setProperty("--color", colors[i % colors.length]);
+      document.body.appendChild(balloon);
+    }
+
+    // Confetti
+    for (let i = 0; i < 70; i++) {
+      let confetti = document.createElement("div");
+      confetti.className = "confetti";
+      confetti.style.left = Math.random() * 100 + "vw";
+      confetti.style.animationDuration = 2 + Math.random() * 3 + "s";
+      confetti.style.setProperty("--hue", Math.random() * 360);
+      document.body.appendChild(confetti);
+    }
+
+    // Next page
+    function nextPage() {
+      window.location.href = "6th page.html"; 
+    }
+  </script>
+</body>
+</html>

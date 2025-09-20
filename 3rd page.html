@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Countdown</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #0f0f0f, #000000);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: rgba(255, 0, 102, 0.7);
+      transform: rotate(45deg);
+      animation: float 6s infinite ease-in;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .heart::before { top: -6px; left: 0; }
+    .heart::after { left: 6px; top: 0; }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(45deg) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-100vh) rotate(45deg) scale(0.2); opacity: 0; }
+    }
+
+    /* Header */
+    h1 {
+      font-size: 32px;
+      background: linear-gradient(90deg, #ff3399, #9966ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glow 2s infinite alternate;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #c7a7f7;
+      margin-bottom: 30px;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #ff3399; }
+      to { text-shadow: 0 0 20px #9966ff; }
+    }
+
+    /* Countdown grid */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(2, 120px);
+      gap: 20px;
+    }
+
+    .box {
+      background: linear-gradient(135deg, #ff3399, #9966ff);
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      box-shadow: 0 0 15px rgba(255, 0, 150, 0.6);
+      transition: transform 0.3s ease;
+    }
+
+    .box:hover {
+      transform: scale(1.1);
+    }
+
+    .label {
+      font-size: 14px;
+      color: #fff;
+      margin-top: 8px;
+      display: block;
+    }
+
+    .footer {
+      margin-top: 25px;
+      font-size: 16px;
+      color: #ff80d5;
+    }
+
+    /* Hidden button for next page */
+    #nextPage {
+      display: none;
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #ff3399, #9966ff);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(255,0,200,0.7);
+    }
+    #nextPage:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating hearts -->
+  <div class="heart" style="left:10%; animation-delay:0s;"></div>
+  <div class="heart" style="left:30%; animation-delay:2s;"></div>
+  <div class="heart" style="left:50%; animation-delay:4s;"></div>
+  <div class="heart" style="left:70%; animation-delay:1s;"></div>
+  <div class="heart" style="left:90%; animation-delay:3s;"></div>
+
+  <!-- Title -->
+  <h1>Birthday Countdown</h1>
+  <p>The magical moment approaches...</p>
+
+  <!-- Countdown -->
+  <div class="countdown">
+    <div class="box">
+      <span id="days">00</span>
+      <span class="label">DAYS</span>
+    </div>
+    <div class="box">
+      <span id="hours">00</span>
+      <span class="label">HOURS</span>
+    </div>
+    <div class="box">
+      <span id="minutes">00</span>
+      <span class="label">MINUTES</span>
+    </div>
+    <div class="box">
+      <span id="seconds">00</span>
+      <span class="label">SECONDS</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">The surprise is just moments away 💖</div>
+
+  <!-- Next Page Button -->
+  <button id="nextPage" onclick="location.href='page3.html'">Open Surprise 🎁</button>
+
+  <script>
+    // Set countdown date (9 Oct 2025)
+    var countDownDate = new Date("Oct 9, 2025 00:00:00").getTime();
+
+    var x = setInterval(function () {
+      var now = new Date().getTime();
+      var distance = countDownDate - now;
+
+      var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerHTML = days;
+      document.getElementById("hours").innerHTML = hours;
+      document.getElementById("minutes").innerHTML = minutes;
+      document.getElementById("seconds").innerHTML = seconds;
+
+      // Jab countdown khatam ho, next page button dikhe
+      if (distance <= 0) {
+        clearInterval(x);
+        document.getElementById("days").innerHTML = "00";
+        document.getElementById("hours").innerHTML = "00";
+        document.getElementById("minutes").innerHTML = "00";
+        document.getElementById("seconds").innerHTML = "00";
+        document.getElementById("nextPage").style.display = "inline-block";
+      }
+    }, 1000);
+  </script>
+  <button class="next-btn" onclick="nextPage('4th page.html')">
+  
+</button>
+
+<script>
+  function nextPage(page) {
+    window.location.href = page;
+  }
+</script>
+
+<style>
+.next-btn {
+  background: linear-gradient(45deg, #ff6ec4, #7873f5);
+  border: none;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 12px 24px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+.next-btn:hover {
+  transform: scale(1.1) rotate(2deg);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+}
+</style>
+</body>
+</html>
